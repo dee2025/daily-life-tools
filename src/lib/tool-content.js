@@ -31,6 +31,8 @@ export const TOOL_CONTENT = {
       { question: "Is the QR code generator really free?", answer: "Yes. It does not require an account, payment, or subscription, and both PNG and SVG downloads are available." },
       { question: "What is the difference between a static and dynamic QR code?", answer: "A static QR code contains the final text or destination. A dynamic code usually points through a third-party redirect that can be edited or tracked, but may depend on that service remaining active." },
       { question: "Is my Wi-Fi password uploaded?", answer: "No. QR generation happens locally in your browser. Anyone who can scan or view the finished Wi-Fi code may recover the encoded credentials, so share it carefully." },
+      { question: "Can I change the destination after downloading the QR code?", answer: "No. A static QR code permanently contains the information used when it was generated. To change a URL or other content, generate and distribute a new code." },
+      { question: "Which download format should I use for printing?", answer: "SVG is usually best for professional or large-format printing because it scales without becoming blurry. PNG works well for documents, presentations, and normal digital use." },
     ],
   },
   notepad: {
@@ -64,6 +66,8 @@ export const TOOL_CONTENT = {
       { question: "Is this online notepad free?", answer: "Yes. It is free to use and does not require an account." },
       { question: "Where are my notes saved?", answer: "Notes are saved in your browser's local storage. They are not automatically synced between devices or browsers." },
       { question: "Can I paste images into a note?", answer: "Yes. The editor supports pasting images alongside formatted text." },
+      { question: "Will my notes appear on another device?", answer: "No. Notes remain in the browser where they were created because the notepad does not use an account or cloud synchronization." },
+      { question: "What happens if I clear my browser data?", answer: "Clearing site data may permanently remove locally saved notes. Copy important material into a backed-up document before clearing browser storage." },
     ],
   },
   pomodoro: {
@@ -97,6 +101,8 @@ export const TOOL_CONTENT = {
       { question: "What is the Pomodoro technique?", answer: "It is a time-management method that alternates focused work intervals with short breaks, commonly using 25-minute focus sessions." },
       { question: "Can I use this timer for studying?", answer: "Yes. It works well for study sessions, writing, coding, revision, and other focused tasks." },
       { question: "Do I need to install an app?", answer: "No. The timer runs directly in a modern web browser." },
+      { question: "Will the timer alert me when a session ends?", answer: "Yes. The timer attempts to play an audio alert when the countdown finishes. Your browser or device must allow sound for the page." },
+      { question: "Does the timer keep running after I close the page?", answer: "No. Closing the browser page stops the active timer. Saved local preferences can still be available when you return on the same browser." },
     ],
   },
   json: {
@@ -130,6 +136,8 @@ export const TOOL_CONTENT = {
       { question: "What does a JSON formatter do?", answer: "It adds indentation and line breaks to valid JSON so the structure is easier to read and inspect." },
       { question: "Can this tool find invalid JSON?", answer: "Yes. The validator reports parsing errors so you can locate and correct invalid syntax." },
       { question: "Is my JSON uploaded to a server?", answer: "The formatter is designed to process input in your browser. Avoid entering secrets into any online tool as a general security practice." },
+      { question: "Can I compare two JSON documents?", answer: "Yes. The comparison view helps identify differences between two JSON values, while the tree view is useful for exploring deeply nested objects and arrays." },
+      { question: "Can the formatter minify JSON?", answer: "Yes. It can remove indentation and unnecessary whitespace to produce compact JSON after the input has been validated." },
     ],
   },
   image: {
@@ -163,6 +171,9 @@ export const TOOL_CONTENT = {
       { question: "Can I convert PNG to JPG?", answer: "Yes. Select PNG as the source format and JPEG as the output format, then convert and download the result." },
       { question: "Does image conversion reduce quality?", answer: "Lossy formats such as JPEG and WebP may reduce quality depending on the selected quality setting. PNG is lossless but often produces larger files." },
       { question: "Are my images uploaded?", answer: "Conversion is designed to happen locally in your browser, so the selected image does not need to be uploaded for processing." },
+      { question: "What happens to transparency when converting to JPG?", answer: "JPEG cannot store transparent pixels. The converter lets you choose the solid background color used to replace transparent areas before export." },
+      { question: "Does converting a photo to SVG make it a vector image?", answer: "No. Raster images exported as SVG are placed inside a scalable SVG wrapper; the photograph itself is not traced into editable vector paths." },
+      { question: "What is the maximum upload size?", answer: "The converter accepts image files up to 50 MB. Very large pixel dimensions may still exceed the memory or canvas limits of a particular browser or device." },
     ],
   },
   habit: {
@@ -196,6 +207,8 @@ export const TOOL_CONTENT = {
       { question: "Is this habit tracker free?", answer: "Yes. You can create and track habits for free without signing up." },
       { question: "Does my progress sync between devices?", answer: "No. Progress is stored in the current browser and does not automatically sync to another device." },
       { question: "Can I track a different set of habits each month?", answer: "Yes. The tracker stores habits and check-ins by month, and you can move between months using the navigation controls." },
+      { question: "Can I rename or delete a habit?", answer: "Yes. Habit names can be edited, and a habit can be deleted with its progress for the selected month after confirming the action." },
+      { question: "Will clearing browser storage remove my habit history?", answer: "Yes. Habit information is stored locally rather than in an online account. Clearing this website's browser data can permanently remove saved habits and check-ins." },
     ],
   },
 };
