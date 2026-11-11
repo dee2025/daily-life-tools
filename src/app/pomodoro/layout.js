@@ -1,4 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
+import ToolSeoContent from "@/components/ToolSeoContent";
+import { TOOL_CONTENT } from "@/lib/tool-content";
 
 export const metadata = createPageMetadata({
   title: "Free Pomodoro Timer for Focus & Study",
@@ -7,4 +9,6 @@ export const metadata = createPageMetadata({
   keywords: ["pomodoro timer", "focus timer", "study timer", "online pomodoro"],
 });
 
-export default function PomodoroLayout({ children }) { return children; }
+export default function PomodoroLayout({ children }) {
+  return <>{children}<ToolSeoContent tool={TOOL_CONTENT.pomodoro} /></>;
+}

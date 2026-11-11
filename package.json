@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "audit:seo": "node scripts/seo-audit.mjs",
     "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^0.554.0",
     "next": "^16.4.3",
+    "qrcode": "^1.5.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "recharts": "^3.4.1"

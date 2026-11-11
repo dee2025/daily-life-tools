@@ -237,7 +237,7 @@ function tryGetRootKeys(text) {
   return [];
 }
 
-export default function JSONTool() {
+export default function JsonConverterTool() {
   const [text, setText] = useState(DEFAULT_SAMPLE);
 
   const [textB, setTextB] = useState("");
@@ -248,7 +248,7 @@ export default function JSONTool() {
   const [autoFormat, setAutoFormat] = useState(true);
   const [xmlText, setXmlText] = useState("");
   const [diffMap, setDiffMap] = useState({});
-  const [debounceTimer, setDebounceTimer] = useState(null);
+  const debounceTimerRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const [tooltip, setTooltip] = useState({
@@ -271,23 +271,6 @@ export default function JSONTool() {
     setTooltip({ visible: false, content: "", x: 0, y: 0 });
   };
 
-  useEffect(() => {
-    if (!autoFormat) return;
-    if (debounceTimer) clearTimeout(debounceTimer);
-    const t = setTimeout(() => {
-      runFormat();
-    }, DEBOUNCE_MS);
-    setDebounceTimer(t);
-    return () => clearTimeout(t);
-  }, [text, autoFormat]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      localStorage.setItem("json-tool-last", text);
-    } catch {}
-  }, [text]);
-
   const runFormat = () => {
     setError("");
     if (!text.trim()) {
@@ -304,6 +287,23 @@ export default function JSONTool() {
       setFormatted("");
     }
   };
+
+  useEffect(() => {
+    if (!autoFormat) return;
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    const t = setTimeout(() => {
+      runFormat();
+    }, DEBOUNCE_MS);
+    debounceTimerRef.current = t;
+    return () => clearTimeout(t);
+  }, [text, autoFormat]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.setItem("json-tool-last", text);
+    } catch {}
+  }, [text]);
 
   const beautifyJSON = () => {
     try {
@@ -415,11 +415,17 @@ export default function JSONTool() {
       const hash = window.location.hash?.slice(1);
       if (hash) {
         const dec = decodeFromHash(hash);
-        if (dec) return setText(dec);
+        if (dec) {
+          const hashTimer = setTimeout(() => setText(dec), 0);
+          return () => clearTimeout(hashTimer);
+        }
       }
 
       const saved = localStorage.getItem("json-tool-last");
-      if (saved) setText(saved);
+      if (saved) {
+        const restoreTimer = setTimeout(() => setText(saved), 0);
+        return () => clearTimeout(restoreTimer);
+      }
     } catch {}
   }, []);
 
@@ -475,7 +481,7 @@ export default function JSONTool() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-white ">
+    <div id="main-content" className="min-h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-white ">
       {tooltip.visible && (
         <div
           className="fixed z-50 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-sm text-gray-200 shadow-xl"

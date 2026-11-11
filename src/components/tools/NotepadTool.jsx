@@ -1,23 +1,37 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function Notepad() {
+export default function NotepadTool() {
   const editorRef = useRef(null);
   const handlesRef = useRef(null);
 
   const [tabs, setTabs] = useState([]);
   const [activeTab, setActiveTab] = useState(null);
   const [selectedImg, setSelectedImg] = useState(null);
+  const [editorStats, setEditorStats] = useState({ words: 0, lines: 0 });
 
   // Load tabs from localStorage
   useEffect(() => {
-    const savedTabs = JSON.parse(localStorage.getItem("notepad-tabs"));
-    if (savedTabs && savedTabs.length > 0) {
-      setTabs(savedTabs);
-      setActiveTab(savedTabs[0].id);
-    } else {
-      createNewTab();
-    }
+    const loadTimer = setTimeout(() => {
+      const savedTabs = JSON.parse(localStorage.getItem("notepad-tabs"));
+      if (savedTabs && savedTabs.length > 0) {
+        setTabs(savedTabs);
+        setActiveTab(savedTabs[0].id);
+      } else {
+        const id = Date.now();
+        const firstTab = {
+          id,
+          title: "Note 1",
+          content: "",
+          createdAt: new Date().toISOString(),
+        };
+        setTabs([firstTab]);
+        setActiveTab(id);
+        localStorage.setItem("notepad-tabs", JSON.stringify([firstTab]));
+      }
+    }, 0);
+
+    return () => clearTimeout(loadTimer);
   }, []);
 
   const saveTabs = (updatedTabs) => {
@@ -25,13 +39,24 @@ export default function Notepad() {
     localStorage.setItem("notepad-tabs", JSON.stringify(updatedTabs));
   };
 
+  const updateEditorStats = () => {
+    const text = editorRef.current?.innerText || "";
+    setEditorStats({
+      words: text.trim() ? text.trim().split(/\s+/).length : 0,
+      lines: text.trim() ? text.split("\n").length : 0,
+    });
+  };
+
   const createNewTab = () => {
-    const id = Date.now();
+    const id = tabs.reduce(
+      (largestId, tab) => Math.max(largestId, Number(tab.id) || 0),
+      0
+    ) + 1;
     const newTab = {
       id,
       title: `Note ${tabs.length + 1}`,
       content: "",
-      createdAt: new Date().toISOString(),
+      createdAt: "",
     };
 
     const updated = [...tabs, newTab];
@@ -52,6 +77,7 @@ export default function Notepad() {
 
     if (editorRef.current) {
       editorRef.current.innerHTML = tab.content || "";
+      updateEditorStats();
     }
 
     hideResizeHandles();
@@ -75,6 +101,7 @@ export default function Notepad() {
     saveTabs(updated);
     setActiveTab(updated[0].id);
     editorRef.current.innerHTML = updated[0].content;
+    updateEditorStats();
   };
 
   const saveContent = () => {
@@ -85,6 +112,7 @@ export default function Notepad() {
     );
 
     saveTabs(updated);
+    updateEditorStats();
   };
 
   // Image handling functions (same as before)
@@ -289,20 +317,8 @@ export default function Notepad() {
     return () => box.removeEventListener("mousedown", mouseDown);
   }, [selectedImg]);
 
-  const getWordCount = () => {
-    if (!editorRef.current) return 0;
-    const text = editorRef.current.innerText || "";
-    return text.trim() ? text.trim().split(/\s+/).length : 0;
-  };
-
-  const getLineCount = () => {
-    if (!editorRef.current) return 0;
-    const text = editorRef.current.innerText || "";
-    return text.trim() ? text.split("\n").length : 0;
-  };
-
   return (
-    <div className="h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-gray-200 flex flex-col">
+    <div id="main-content" className="h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-gray-200 flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-gray-900/80 backdrop-blur-xl">
         <div className="flex items-center gap-3">
@@ -317,8 +333,8 @@ export default function Notepad() {
         </div>
 
         <div className="flex items-center gap-4 text-sm text-gray-400">
-          <span>{getWordCount()} words</span>
-          <span>{getLineCount()} lines</span>
+          <span>{editorStats.words} words</span>
+          <span>{editorStats.lines} lines</span>
           <div className="h-4 w-px bg-white/20"></div>
           <span className="text-xs bg-white/5 px-2 py-1 rounded-lg">
             Auto-save

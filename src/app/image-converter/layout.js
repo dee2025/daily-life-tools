@@ -1,4 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
+import ToolSeoContent from "@/components/ToolSeoContent";
+import { TOOL_CONTENT } from "@/lib/tool-content";
 
 export const metadata = createPageMetadata({
   title: "Free Image Converter Online",
@@ -7,4 +9,6 @@ export const metadata = createPageMetadata({
   keywords: ["image converter", "png to jpg", "jpg to webp", "convert image online"],
 });
 
-export default function ImageConverterLayout({ children }) { return children; }
+export default function ImageConverterLayout({ children }) {
+  return <>{children}<ToolSeoContent tool={TOOL_CONTENT.image} /></>;
+}

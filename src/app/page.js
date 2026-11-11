@@ -1,289 +1,81 @@
-"use client";
 import Link from "next/link";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
+const tools = [
+  { icon: "✎", title: "Online Notepad", desc: "Capture ideas in rich-text tabs with image paste and automatic local saving.", href: "/notepad", tag: "Write" },
+  { icon: "◷", title: "Pomodoro Timer", desc: "Stay focused with structured work sessions, short breaks, and long breaks.", href: "/pomodoro", tag: "Focus" },
+  { icon: "{ }", title: "JSON Formatter", desc: "Format, validate, compare, explore, and convert JSON directly in your browser.", href: "/json-converter", tag: "Develop" },
+  { icon: "◇", title: "Image Converter", desc: "Convert and resize common image formats without uploading your files.", href: "/image-converter", tag: "Convert" },
+  { icon: "✓", title: "Habit Tracker", desc: "Build consistent routines with daily check-ins and monthly progress insights.", href: "/habit-tracker", tag: "Improve" },
+  { icon: "▦", title: "QR Code Generator", desc: "Create static QR codes for links, Wi-Fi, text, or contacts with no expiration.", href: "/qr-code-generator", tag: "Share" },
+];
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Free online tools from Daily Life Tools",
+  itemListElement: tools.map((tool, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: tool.title,
+    url: `${SITE_URL}${tool.href}`,
+  })),
+};
 
 export default function HomePage() {
-  const tools = [
-    // Active Tools
-    {
-      icon: "📝",
-      title: "Notepad",
-      desc: "Modern notepad with tabs, image paste & clean UI.",
-      status: "active",
-      href: "/notepad",
-      gradient: "from-emerald-500 to-cyan-500",
-    },
-    {
-      icon: "⏱️",
-      title: "Pomodoro Timer",
-      desc: "Focus better with structured work & break cycles.",
-      status: "active",
-      href: "/pomodoro",
-      gradient: "from-violet-500 to-purple-500",
-    },
-    {
-      icon: "🧩",
-      title: "JSON Formatter",
-      desc: "Format and validate JSON instantly.",
-      status: "active",
-      href: "/json-converter",
-      gradient: "from-gray-600 to-gray-700",
-    },
-    {
-      icon: "🖼️",
-      title: "Image Converter",
-      desc: "Convert images directly in browser.",
-      status: "active",
-      href: "/image-converter",
-      gradient: "from-gray-600 to-gray-700",
-    },
-    {
-      icon: "📅",
-      title: "Habit Tracker",
-      desc: "Track habits daily & build a routine.",
-      status: "active",
-      href: "/habit-tracker",
-      gradient: "from-gray-600 to-gray-700",
-    },
-
-    // Productivity Bundle (Coming Soon)
-    {
-      icon: "📋",
-      title: "Todo App",
-      desc: "Organize tasks, priorities & daily goals.",
-      status: "coming",
-      gradient: "from-gray-600 to-gray-700",
-    },
-
-    {
-      icon: "🟧",
-      title: "Kanban Board",
-      desc: "Visual drag-drop workflow management.",
-      status: "coming",
-      gradient: "from-gray-600 to-gray-700",
-    },
-
-    // Developer Bundle (Coming Soon)
-
-    {
-      icon: "🛠️",
-      title: "Code Snippets",
-      desc: "Save and organize code snippets locally.",
-      status: "coming",
-      gradient: "from-gray-600 to-gray-700",
-    },
-    {
-      icon: "🧪",
-      title: "Regex Tester",
-      desc: "Test regular expressions with live output.",
-      status: "coming",
-      gradient: "from-gray-600 to-gray-700",
-    },
-    {
-      icon: "📦",
-      title: "Text Formatter",
-      desc: "Convert and transform text efficiently.",
-      status: "coming",
-      gradient: "from-gray-600 to-gray-700",
-    },
-  ];
-
-  const activeTools = tools.filter((tool) => tool.status === "active");
-  const comingTools = tools.filter((tool) => tool.status === "coming");
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-gray-200">
-      {/* NAVBAR */}
-      <nav className="flex items-center justify-between px-6 py-5 border-b border-white/10 backdrop-blur-xl sticky top-0 z-50 bg-gray-900/80">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full animate-pulse"></div>
-          <span className="text-xl font-semibold tracking-tight bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-            Daily Life Tools
-          </span>
+    <main id="main-content" className="home-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema).replace(/</g, "\\u003c") }} />
+
+      <header className="site-header">
+        <Link href="/" className="brand" aria-label={`${SITE_NAME} home`}>
+          <span className="brand__mark" aria-hidden="true">D</span><span>{SITE_NAME}</span>
+        </Link>
+        <nav className="site-nav" aria-label="Primary navigation">
+          <a href="#tools">All tools</a><a href="#why-us">Why use us</a>
+          <Link className="site-nav__cta" href="/notepad">Open notepad</Link>
+        </nav>
+      </header>
+
+      <section className="hero" aria-labelledby="home-heading">
+        <div className="hero__glow" aria-hidden="true" />
+        <p className="hero__kicker"><span /> No signup. No uploads. Just useful tools.</p>
+        <h1 id="home-heading">Everyday online tools,<br /><em>without the clutter.</em></h1>
+        <p className="hero__copy">A focused collection of free productivity and developer tools that run in your browser. Start instantly and keep your work private.</p>
+        <div className="hero__actions">
+          <a className="button button--primary" href="#tools">Explore all tools <span aria-hidden="true">↓</span></a>
+          <Link className="button button--secondary" href="/pomodoro">Start a focus session <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="flex gap-6 text-sm">
-          <Link
-            href="/"
-            className="text-white px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-300"
-          >
-            Home
-          </Link>
-          <Link
-            href="/notepad"
-            className="text-gray-400 px-4 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-all duration-300"
-          >
-            Notepad
-          </Link>
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <section className="text-center px-6 md:px-16 pt-20 pb-16 max-w-7xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 mb-8">
-          <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
-          Free, private tools that work in your browser
-        </div>
-
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
-          Free Online{" "}
-          <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-            Productivity Tools
-          </span>
-        </h1>
-
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
-          Use a notepad, Pomodoro timer, JSON formatter, image converter, and
-          habit tracker without creating an account. Your work stays in your browser.
-        </p>
-
-        <div className="flex gap-4 justify-center flex-wrap">
-          <Link
-            href="/notepad"
-            className="
-              px-8 py-4 font-semibold rounded-2xl
-              bg-gradient-to-r from-emerald-500 to-cyan-500
-              hover:from-emerald-600 hover:to-cyan-600
-              shadow-lg hover:shadow-xl hover:scale-105
-              transition-all duration-300
-            "
-          >
-            Start with Notepad
-          </Link>
-          <Link
-            href="/habit-tracker"
-            className="
-              px-8 py-4 font-semibold rounded-2xl
-              bg-white/5 border border-white/10
-              hover:bg-white/10 hover:border-white/20
-              shadow-lg hover:shadow-xl hover:scale-105
-              transition-all duration-300
-            "
-          >
-            Try Habit Tracker
-          </Link>
+        <div className="trust-row" aria-label="Service benefits">
+          <span><b aria-hidden="true">✓</b> Free to use</span><span><b aria-hidden="true">✓</b> Browser-based</span><span><b aria-hidden="true">✓</b> Mobile friendly</span>
         </div>
       </section>
 
-      {/* ACTIVE TOOLS */}
-      <section className="px-6 md:px-16 pb-16 max-w-7xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
-            Available Now
-          </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-emerald-500/20 to-transparent"></div>
+      <section id="tools" className="tools-section" aria-labelledby="tools-heading">
+        <div className="section-heading">
+          <div><p className="section-label">Ready when you are</p><h2 id="tools-heading">Choose a tool and get started</h2></div>
+          <p>Simple tools for the small tasks that fill your day.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {activeTools.map((tool) => (
-            <Link key={tool.title} href={tool.href}>
-              <div
-                className="
-                  group p-6 rounded-2xl border border-white/10 
-                  bg-white/[0.03] backdrop-blur-md hover:bg-white/[0.06]
-                  transition-all duration-500 cursor-pointer shadow-lg
-                  hover:shadow-2xl hover:scale-[1.02] relative overflow-hidden
-                "
-              >
-                <div
-                  className={`absolute inset-0 bg-gradient-to-r ${tool.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
-                ></div>
-
-                <div className="flex items-start justify-between mb-4">
-                  <div className="text-3xl">{tool.icon}</div>
-                  <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-medium rounded-full border border-emerald-500/30">
-                    Active
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-semibold mb-2 group-hover:text-white transition-colors">
-                  {tool.title}
-                </h3>
-                <p className="text-gray-400 leading-relaxed">{tool.desc}</p>
-
-                <div className="mt-4 text-sm text-emerald-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Click to open →
-                </div>
-              </div>
+        <div className="tool-grid">
+          {tools.map((tool, index) => (
+            <Link key={tool.href} href={tool.href} className={`tool-card tool-card--${index + 1}`}>
+              <div className="tool-card__top"><span className="tool-card__icon" aria-hidden="true">{tool.icon}</span><span className="tool-card__tag">{tool.tag}</span></div>
+              <h3>{tool.title}</h3><p>{tool.desc}</p><span className="tool-card__link">Open tool <span aria-hidden="true">↗</span></span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* COMING SOON TOOLS */}
-      <section className="px-6 md:px-16 pb-20 max-w-7xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></div>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
-            Coming Soon
-          </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-amber-500/20 to-transparent"></div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {comingTools.map((tool) => (
-            <div
-              key={tool.title}
-              className="
-                group p-6 rounded-2xl border border-white/10 
-                bg-white/[0.02] backdrop-blur-md
-                cursor-not-allowed relative overflow-hidden
-                shadow-lg opacity-60 hover:opacity-80 transition-all duration-300
-              "
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 opacity-60"></div>
-
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="text-3xl text-gray-500">{tool.icon}</div>
-                  <span className="px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-medium rounded-full border border-amber-500/30">
-                    Coming Soon
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-semibold mb-2 text-gray-400">
-                  {tool.title}
-                </h3>
-                <p className="text-gray-500 leading-relaxed">{tool.desc}</p>
-              </div>
-            </div>
-          ))}
+      <section id="why-us" className="why-section" aria-labelledby="why-heading">
+        <div className="why-section__content"><p className="section-label">Designed around you</p><h2 id="why-heading">Useful by design.<br />Private by default.</h2><p>Daily Life Tools removes the usual friction—accounts, installations, and complicated menus—so you can finish the task and move on.</p></div>
+        <div className="benefit-grid">
+          <article><span>01</span><h3>Start immediately</h3><p>No registration or onboarding between you and the tool you need.</p></article>
+          <article><span>02</span><h3>Keep control</h3><p>Tools process and save data locally whenever the feature supports it.</p></article>
+          <article><span>03</span><h3>Work anywhere</h3><p>Responsive interfaces work comfortably across desktop, tablet, and mobile.</p></article>
+          <article><span>04</span><h3>Choose your view</h3><p>Switch between light and dark themes, with your choice remembered.</p></article>
         </div>
       </section>
 
-      <section
-        className="px-6 md:px-16 pb-20 max-w-7xl mx-auto"
-        aria-labelledby="why-daily-life-tools"
-      >
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8">
-          <h2
-            id="why-daily-life-tools"
-            className="text-2xl md:text-3xl font-semibold mb-4"
-          >
-            Why use Daily Life Tools?
-          </h2>
-          <p className="text-gray-400 leading-relaxed max-w-4xl">
-            Every tool is free, fast, and designed for everyday work. Notes,
-            habits, timers, JSON, and image conversions are handled locally
-            whenever the tool supports it, helping you stay productive without
-            unnecessary signups or uploads.
-          </p>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="text-center py-12 border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-1.5 h-1.5 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full animate-pulse"></div>
-            <p className="text-gray-400 text-sm">
-              Built by Deepak Singh • More tools in development
-            </p>
-          </div>
-          <p className="text-gray-500 text-xs">
-            Designed for focus, built for productivity
-          </p>
-        </div>
-      </footer>
-    </div>
+    </main>
   );
 }

@@ -31,5 +31,29 @@ export function createPageMetadata({ title, description, path, keywords = [] }) 
       description,
       images: ["/og-image.png"],
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+  };
+}
+
+export function createToolAppMetadata({ title, description }) {
+  return {
+    title: `${title} App`,
+    description,
+    alternates: { canonical: null },
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: { index: false, follow: true },
+    },
   };
 }

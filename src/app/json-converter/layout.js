@@ -1,4 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
+import ToolSeoContent from "@/components/ToolSeoContent";
+import { TOOL_CONTENT } from "@/lib/tool-content";
 
 export const metadata = createPageMetadata({
   title: "JSON Formatter, Validator & Converter Online",
@@ -7,4 +9,6 @@ export const metadata = createPageMetadata({
   keywords: ["json formatter", "json validator", "json viewer", "json to xml", "json diff"],
 });
 
-export default function JsonConverterLayout({ children }) { return children; }
+export default function JsonConverterLayout({ children }) {
+  return <>{children}<ToolSeoContent tool={TOOL_CONTENT.json} /></>;
+}

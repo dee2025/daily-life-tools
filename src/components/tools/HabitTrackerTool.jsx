@@ -107,7 +107,7 @@ function DayButton({ checked, disabled, day, onClick, today = false }) {
   );
 }
 
-export default function HabitTracker() {
+export default function HabitTrackerTool() {
   const [initialDate] = useState(() => new Date());
   const [year, setYear] = useState(initialDate.getFullYear());
   const [monthIndex, setMonthIndex] = useState(initialDate.getMonth());
@@ -255,7 +255,7 @@ export default function HabitTracker() {
     ).length;
 
   return (
-    <main className="min-h-screen bg-[#101413] text-zinc-100">
+    <main id="main-content" className="min-h-screen bg-[#101413] text-zinc-100">
       {/* Soft background glow */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-emerald-500/[0.035] blur-[110px]" />

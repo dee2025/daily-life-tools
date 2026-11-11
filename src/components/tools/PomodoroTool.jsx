@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function LargePomodoro() {
+export default function PomodoroTool() {
   const MODES = {
     focus: 25 * 60,
     short: 5 * 60,
@@ -20,12 +20,16 @@ export default function LargePomodoro() {
   // Load saved data
   useEffect(() => {
     const saved = localStorage.getItem("large-pomo");
-    if (saved) {
-      const p = JSON.parse(saved);
+    if (!saved) return;
+
+    const p = JSON.parse(saved);
+    const restoreTimer = setTimeout(() => {
       setMode(p.mode);
       setSeconds(p.seconds);
       setTitle(p.title);
-    }
+    }, 0);
+
+    return () => clearTimeout(restoreTimer);
   }, []);
 
   // Save state
@@ -103,7 +107,7 @@ export default function LargePomodoro() {
   };
 
   return (
-    <div className="h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-white flex items-stretch justify-center">
+    <div id="main-content" className="h-screen bg-gradient-to-br from-gray-900 via-[#0f0f10] to-black text-white flex items-stretch justify-center">
       {/* Pomodoro Frame */}
       <div className="w-full h-screen bg-gray-800/30 backdrop-blur-xl border-white/10 shadow-2xl overflow-hidden">
         {/* Header */}

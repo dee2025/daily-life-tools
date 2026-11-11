@@ -1,4 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
+import ToolSeoContent from "@/components/ToolSeoContent";
+import { TOOL_CONTENT } from "@/lib/tool-content";
 
 export const metadata = createPageMetadata({
   title: "Free Online Notepad with Tabs & Image Paste",
@@ -7,4 +9,6 @@ export const metadata = createPageMetadata({
   keywords: ["online notepad", "free notepad", "browser notepad", "notes with tabs"],
 });
 
-export default function NotepadLayout({ children }) { return children; }
+export default function NotepadLayout({ children }) {
+  return <>{children}<ToolSeoContent tool={TOOL_CONTENT.notepad} /></>;
+}
