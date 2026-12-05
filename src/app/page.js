@@ -13,7 +13,7 @@ const tools = [
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Free online tools from Daily Life Tools",
+  name: "Free online tools from Sub4Sub Plus Tools",
   itemListElement: tools.map((tool, index) => ({
     "@type": "ListItem",
     position: index + 1,
@@ -67,7 +67,7 @@ export default function HomePage() {
       </section>
 
       <section id="why-us" className="why-section" aria-labelledby="why-heading">
-        <div className="why-section__content"><p className="section-label">Designed around you</p><h2 id="why-heading">Useful by design.<br />Private by default.</h2><p>Daily Life Tools removes the usual friction—accounts, installations, and complicated menus—so you can finish the task and move on.</p></div>
+        <div className="why-section__content"><p className="section-label">Designed around you</p><h2 id="why-heading">Useful by design.<br />Private by default.</h2><p>Sub4Sub Plus Tools removes the usual friction—accounts, installations, and complicated menus—so you can finish the task and move on.</p></div>
         <div className="benefit-grid">
           <article><span>01</span><h3>Start immediately</h3><p>No registration or onboarding between you and the tool you need.</p></article>
           <article><span>02</span><h3>Keep control</h3><p>Tools process and save data locally whenever the feature supports it.</p></article>

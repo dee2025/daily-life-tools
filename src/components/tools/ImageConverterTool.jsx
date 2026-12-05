@@ -245,7 +245,7 @@ export default function ImageConverterTool() {
 
               {result && <div className="converter-summary"><div><span>Output size</span><strong>{formatBytes(result.blob.size)}</strong></div><div><span>Size change</span><strong className={savings >= 0 ? "positive" : ""}>{savings >= 0 ? `${savings}% smaller` : `${Math.abs(savings)}% larger`}</strong></div><div><span>Format</span><strong>{selectedFormat.label}</strong></div></div>}
               <div className="converter-actions"><button type="button" className="primary" onClick={downloadResult} disabled={!result || processing}><span aria-hidden="true">↓</span> Download {selectedFormat.label}</button><button type="button" onClick={copyImage} disabled={!result || processing}>Copy image</button></div>
-              <p className="converter-safety"><span aria-hidden="true">◉</span> Conversion happens on this device. Nothing is uploaded to Daily Life Tools.</p>
+              <p className="converter-safety"><span aria-hidden="true">◉</span> Conversion happens on this device. Nothing is uploaded to Sub4Sub Plus Tools.</p>
             </section>
           </div>
         )}

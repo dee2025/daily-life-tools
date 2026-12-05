@@ -2,19 +2,19 @@ import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "About Daily Life Tools",
-  description: "Learn why Daily Life Tools was created, how its free browser-based tools work, and the principles used to build them.",
+  title: "About Sub4Sub Plus Tools",
+  description: "Learn why Sub4Sub Plus Tools was created, how its free browser-based tools work, and the principles used to build them.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <main id="main-content" className="trust-page">
-      <header className="trust-page__header"><Link href="/" className="brand"><span className="brand__mark" aria-hidden="true">D</span><span>Daily Life Tools</span></Link><Link href="/">Explore tools <span aria-hidden="true">→</span></Link></header>
+      <header className="trust-page__header"><Link href="/" className="brand"><span className="brand__mark" aria-hidden="true">S</span><span>Sub4Sub Plus Tools</span></Link><Link href="/">Explore tools <span aria-hidden="true">→</span></Link></header>
       <article className="trust-page__article">
         <p className="section-label">About the project</p>
         <h1>Small tools should be simple, fast, and trustworthy.</h1>
-        <p className="trust-page__lead">Daily Life Tools is an independent collection of browser-based productivity, developer, and utility tools created and maintained by Deepak Singh.</p>
+        <p className="trust-page__lead">Sub4Sub Plus Tools is an independent collection of browser-based productivity, developer, and utility tools created and maintained by Deepak Singh.</p>
 
         <section><h2>Why this website exists</h2><p>Many everyday tasks—formatting JSON, converting an image, writing a quick note, tracking a habit, or generating a QR code—should not require a subscription or a complicated account. This website brings those tasks into focused interfaces that can be opened and used immediately.</p><p>The aim is not to publish hundreds of thin tools. Each addition should solve a recognizable problem, work comfortably on mobile and desktop, and explain its capabilities and limitations clearly.</p></section>
 

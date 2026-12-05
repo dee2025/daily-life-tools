@@ -1,5 +1,5 @@
-export const SITE_URL = "https://www.dailylifetools.in";
-export const SITE_NAME = "Daily Life Tools";
+export const SITE_URL = "https://www.sub4subplus.com";
+export const SITE_NAME = "Sub4Sub Plus Tools";
 export const DEFAULT_DESCRIPTION =
   "Free, privacy-first productivity and developer tools that run in your browser, including a notepad, Pomodoro timer, JSON formatter, image converter, and habit tracker.";
 

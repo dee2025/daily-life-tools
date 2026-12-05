@@ -39,7 +39,7 @@ function buildPayload(type, values) {
 export default function QrCodeGeneratorTool() {
   const [type, setType] = useState("url");
   const [values, setValues] = useState({
-    url: "https://www.dailylifetools.in",
+    url: "https://www.sub4subplus.com",
     text: "Your text goes here",
     ssid: "", password: "", security: "WPA", hidden: false,
     name: "", phone: "", email: "", company: "",
@@ -96,7 +96,7 @@ export default function QrCodeGeneratorTool() {
       : URL.createObjectURL(new Blob([content], { type: mimeType }));
     const anchor = document.createElement("a");
     anchor.href = href;
-    anchor.download = `daily-life-tools-qr-code.${extension}`;
+    anchor.download = `sub4subplus-qr-code.${extension}`;
     anchor.click();
     if (extension !== "png") URL.revokeObjectURL(href);
   }
@@ -111,7 +111,7 @@ export default function QrCodeGeneratorTool() {
   return (
     <main id="main-content" className="qr-page">
       <header className="qr-header">
-        <Link href="/" className="brand"><span className="brand__mark" aria-hidden="true">D</span><span>Daily Life Tools</span></Link>
+        <Link href="/" className="brand"><span className="brand__mark" aria-hidden="true">S</span><span>Sub4Sub Plus Tools</span></Link>
         <span>Private • Static • No expiration</span>
       </header>
 

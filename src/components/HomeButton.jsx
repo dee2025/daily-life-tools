@@ -13,7 +13,7 @@ export default function HomeButton() {
     <Link
       href="/"
     className="home-button"
-    aria-label="Back to Daily Life Tools home"
+    aria-label="Back to Sub4Sub Plus Tools home"
     title="Back to home"
     >
       <span className="text-xl">🏠</span>

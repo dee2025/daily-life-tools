@@ -14,7 +14,7 @@ export default function ThemeToggle() {
     const nextTheme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
     document.documentElement.style.colorScheme = nextTheme;
-    localStorage.setItem("daily-life-tools-theme", nextTheme);
+    localStorage.setItem("sub4subplus-theme", nextTheme);
     setTheme(nextTheme);
   }
 
