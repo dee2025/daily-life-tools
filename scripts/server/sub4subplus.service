@@ -1,0 +1,23 @@
+[Unit]
+Description=Sub4Sub Plus Tools Next.js application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sub4subplus
+Group=sub4subplus
+WorkingDirectory=/home/sub4subplus/htdocs/www.sub4subplus.com
+Environment=NODE_ENV=production
+Environment=PORT=3010
+Environment=PATH=/home/sub4subplus/.nvm/versions/node/v22.23.5/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/home/sub4subplus/.nvm/versions/node/v22.23.5/bin/npm start -- -p 3010
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
